@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MY ZARA CLONE</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Libre+Baskerville:ital@1&family=Noto+Sans+KR:wght@100;300;400;700&display=swap');
+        body { font-family: 'Noto Sans KR', sans-serif; word-break: keep-all; }
+        .zara-logo { font-family: 'Libre Baskerville', serif; font-size: clamp(60px, 10vw, 120px); font-weight: 900; letter-spacing: -12px; transform: scaleY(1.2); }
+        .menu-item:hover { text-decoration: underline; text-underline-offset: 4px; }
+        ::-webkit-scrollbar { display: none; } /* 스크롤바 숨김 */
+    </style>
+</head>
+<body class="bg-white text-black antialiased">
+
+    <!-- 좌측 상단 고정 로고 & 메뉴 -->
+    <header class="fixed top-0 left-0 w-full z-50 p-6 md:p-10 flex justify-between items-start pointer-events-none">
+        <div class="flex flex-col pointer-events-auto">
+            <h1 class="zara-logo leading-none cursor-pointer mb-8">ZARA</h1>
+            <nav class="hidden md:block">
+                <ul class="space-y-1 text-[13px] font-light uppercase tracking-tighter">
+                    <li class="menu-item cursor-pointer">New</li>
+                    <li class="menu-item cursor-pointer font-bold">SALE</li>
+                    <li class="menu-item cursor-pointer">Woman</li>
+                    <li class="menu-item cursor-pointer">Man</li>
+                    <li class="menu-item cursor-pointer">Kids</li>
+                    <li class="menu-item cursor-pointer">Shoes & Bags</li>
+                    <li class="menu-item cursor-pointer text-gray-400 mt-4 underline">JOIN LIFE</li>
+                </ul>
+            </nav>
+        </div>
+
+        <!-- 우측 상단 검색/로그인/장바구니 -->
+        <div class="flex flex-col items-end space-y-6 pointer-events-auto">
+            <div class="border-b border-black w-32 md:w-48 pb-1 flex justify-between items-center text-[11px]">
+                <input type="text" placeholder="SEARCH" class="outline-none bg-transparent w-full">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" /></svg>
+            </div>
+            <div class="flex space-x-4 text-[11px] font-light">
+                <a href="#" class="hover:underline">LOG IN</a>
+                <a href="#" class="hover:underline">HELP</a>
+                <a href="#" class="hover:underline font-medium">CART (0)</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- 메인 컨텐츠 (풀스크롤 섹션) -->
+    <main class="snap-y snap-mandatory h-screen overflow-y-scroll">
+        
+        <!-- 섹션 1 -->
+        <section class="snap-start h-screen w-full relative">
+            <img src="https://images.unsplash.com/photo-1509631179647-0177331693ae?q=80&w=2000&auto=format&fit=crop" 
+                 class="w-full h-full object-cover" alt="Fashion 1">
+            <div class="absolute bottom-20 left-10 text-white">
+                <h2 class="text-3xl font-light tracking-widest uppercase">New Arrivals</h2>
+                <p class="text-sm mt-2 font-extralight tracking-tighter">겨울 컬렉션 바로가기</p>
+            </div>
+        </section>
+
+        <!-- 섹션 2 -->
+        <section class="snap-start h-screen w-full relative">
+            <img src="https://images.unsplash.com/photo-1490481651871-ab68de25d43d?q=80&w=2000&auto=format&fit=crop" 
+                 class="w-full h-full object-cover" alt="Fashion 2">
+            <div class="absolute bottom-20 right-10 text-right text-black">
+                <h2 class="text-3xl font-light tracking-widest uppercase">Timeless Edition</h2>
+                <button class="mt-4 border border-black px-10 py-2 text-xs hover:bg-black hover:text-white transition-all">SHOP NOW</button>
+            </div>
+        </section>
+
+        <!-- 섹션 3: 하단 그리드 -->
+        <section class="snap-start min-h-screen w-full bg-white pt-32 p-10">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <div class="space-y-4">
+                    <img src="https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?q=80&w=1000&auto=format&fit=crop" class="w-full grayscale hover:grayscale-0 transition duration-700">
+                    <p class="text-[11px] uppercase tracking-tighter flex justify-between"><span>Long Wool Coat</span><span>189,000 KRW</span></p>
+                </div>
+                <div class="space-y-4 pt-20">
+                    <img src="https://images.unsplash.com/photo-1539109136881-3be0616acf4b?q=80&w=1000&auto=format&fit=crop" class="w-full grayscale hover:grayscale-0 transition duration-700">
+                    <p class="text-[11px] uppercase tracking-tighter flex justify-between"><span>Textured Jacket</span><span>129,000 KRW</span></p>
+                </div>
+                <div class="space-y-4">
+                    <img src="https://images.unsplash.com/photo-1434389677669-e08b4cac3105?q=80&w=1000&auto=format&fit=crop" class="w-full grayscale hover:grayscale-0 transition duration-700">
+                    <p class="text-[11px] uppercase tracking-tighter flex justify-between"><span>Oversized Sweater</span><span>59,000 KRW</span></p>
+                </div>
+            </div>
+            
+            <footer class="mt-40 border-t border-gray-200 py-20 text-[10px] text-gray-500 flex justify-between">
+                <div>© 2024 ZARA CLONE PROJECT</div>
+                <div class="flex space-x-10 uppercase">
+                    <span>Instagram</span>
+                    <span>Facebook</span>
+                    <span>Youtube</span>
+                </div>
+            </footer>
+        </section>
+    </main>
+
+</body>
+</html>
